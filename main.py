@@ -11,9 +11,10 @@ import sys
 def main():
     emoji = "🩸"
     
-    # Runtime validation
-    if not emoji or emoji.isspace():
-        print("Error: Invalid or whitespace-only emoji", file=sys.stderr)
+    # Strict runtime validation: exactly one Unicode codepoint, no whitespace, no newlines
+    codepoints = list(emoji)
+    if len(codepoints) != 1 or not emoji or emoji.isspace() or "\n" in emoji or "\r" in emoji:
+        print("Error: Entry must be exactly one emoji codepoint with no whitespace or newlines", file=sys.stderr)
         sys.exit(1)
         
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
